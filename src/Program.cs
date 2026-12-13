@@ -4,7 +4,9 @@ using MailService.Service;
 using MailServiceNext.Extensions;
 using MailServiceNext.Model;
 using MailServiceNext.Service;
+using Microsoft.AspNetCore.Http;
 using System.Text.Json.Serialization;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 var builder = WebApplication.CreateSlimBuilder(args);
 
