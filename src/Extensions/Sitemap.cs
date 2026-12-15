@@ -7,7 +7,7 @@
         // Filter files to exclude certain extensions or directories
         static string[] allowedExtensions = new[] { ".html", ".htm" };
 
-        static string[] disabledPages = new[] { "404.html" };
+        static string[] disabledPages = new[] { "404.html", "googleb6a71742eaf54d20.html" };
         public static IResult GetSitemap(this WebApplication app)
         {
             // Define the sitemap.xml endpoint using MapGet
@@ -25,7 +25,7 @@
                     .Select(file =>
                 {
                     var relativePath = file.Replace(wwwrootPath, "").Replace("\\", "/").TrimStart('/');
-                    return $"{baseUrl}/{relativePath}";
+                    return $"{baseUrl.Replace("http:", "https:")}/{relativePath}";
                 });
 
                 // Define the XML namespace for the sitemap
@@ -34,8 +34,8 @@
                 // Build XML Sitemap
                 var sitemap = new XDocument(
                     new XDeclaration("1.0", "utf-8", "yes"),
-                    new XElement("urlset",
-                        // new XAttribute("xmlns", "http://www.sitemaps.org/schemas/sitemap/0.9"),
+                    new XElement(ns + "urlset",
+                        //new XAttribute("xmlns", "http://www.sitemaps.org/schemas/sitemap/0.9"),
                         urls.Select(url =>
                             new XElement(ns + "url",
                                 new XElement(ns + "loc", url)
@@ -47,7 +47,8 @@
                     )
                 );
 
-                var xml = sitemap.ToString();
+                var xml = sitemap.Declaration + Environment.NewLine + 
+                          sitemap.ToString();
                 return Results.Content(xml, "application/xml", Encoding.UTF8);
             });
 

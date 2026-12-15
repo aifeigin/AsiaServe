@@ -9,13 +9,13 @@ namespace MailServiceNext.Extensions
             // Define redirect rules
             var options = new RewriteOptions()
                 // Redirect specific files to their English versions
-                .AddRedirect("^qa.html$", "/en/qa.html", StatusCodes.Status301MovedPermanently)
-                .AddRedirect("^index.html$", "/en/index.html", StatusCodes.Status301MovedPermanently)
-                .AddRedirect("^constellations.html$", "/en/constellations.html", StatusCodes.Status301MovedPermanently)
-                .AddRedirect("^offer-qa.html$", "/en/offer-qa.html", StatusCodes.Status301MovedPermanently)
-                .AddRedirect("^offer-const.html$", "/en/offer-const.html", StatusCodes.Status301MovedPermanently)
-                .AddRedirect("^blog.html$", "/en/blog.html", StatusCodes.Status301MovedPermanently)
-                .AddRedirect("^contactform.html$", "/en/contactform.html", StatusCodes.Status301MovedPermanently);
+                .AddRedirect("^qa.html$", "/ru/qa.html", StatusCodes.Status301MovedPermanently)
+                .AddRedirect("^index.html$", "/ru/index.html", StatusCodes.Status301MovedPermanently)
+                .AddRedirect("^constellations.html$", "/ru/constellations.html", StatusCodes.Status301MovedPermanently)
+                .AddRedirect("^offer-qa.html$", "/ru/offer-qa.html", StatusCodes.Status301MovedPermanently)
+                .AddRedirect("^offer-const.html$", "/ru/offer-const.html", StatusCodes.Status301MovedPermanently)
+                .AddRedirect("^blog.html$", "/ru/blog.html", StatusCodes.Status301MovedPermanently)
+                .AddRedirect("^contactform.html$", "/ru/contactform.html", StatusCodes.Status301MovedPermanently);
 
             // Uncomment on publish
 #if HAS_HTPPS
